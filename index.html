@@ -64,11 +64,13 @@ v.addHandler('canvas-press',e=>show(hit(v.viewport.pointFromPixel(e.position))))
 document.getElementById('zin').onclick=()=>v.viewport.zoomBy(1.6);
 document.getElementById('zout').onclick=()=>v.viewport.zoomBy(1/1.6);
 document.getElementById('home').onclick=()=>fit(false);
+let TM=[];
 document.getElementById('shuf').onclick=()=>{
  if(n<D.length)return;
+ TM.forEach(clearTimeout);TM=[];
  mode=(mode+1)%LAY.length;const P=LAY[mode];
  D.forEach((d,k)=>{const it=IT[k],q=P[k];
-  setTimeout(()=>{it.setPosition(new OpenSeadragon.Point(q[0],q[1]),false);it.setWidth(q[2],false);it.setOpacity(q[3])},Math.random()*260)});
+  TM.push(setTimeout(()=>{it.setPosition(new OpenSeadragon.Point(q[0],q[1]),false);it.setWidth(q[2],false);it.setOpacity(q[3])},Math.random()*260))});
  setTimeout(()=>fit(false),120)};
 }
 </script>
